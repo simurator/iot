@@ -1,0 +1,41 @@
+2026-06-10 16:06:07 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:07","temperature":24.70000076,"humidity":42.900
+2026-06-10 16:06:12 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:12","temperature":24.70000076,"humidity":42.900
+2026-06-10 16:06:17 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:17","temperature":24.70000076,"humidity":42.900
+2026-06-10 16:06:22 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:22","temperature":24.70000076,"humidity":42.900
+2026-06-10 16:06:27 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:27","temperature":24.70000076,"humidity":42.900
+2026-06-10 16:06:32 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:32","temperature":24.70000076,"humidity":42.799
+2026-06-10 16:06:43 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:43","temperature":24.70000076,"humidity":42.799
+2026-06-10 16:06:48 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:48","temperature":24.70000076,"humidity":42.799
+2026-06-10 16:06:53 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:53","temperature":24.70000076,"humidity":42.799
+2026-06-10 16:06:58 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:06:58","temperature":24.70000076,"humidity":42.799
+2026-06-10 16:07:03 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:03","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:08 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:08","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:13 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:13","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:23 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:23","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:28 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:28","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:33 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:33","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:38 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:38","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:43 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:43","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:48 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:48","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:53 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:53","temperature":24.70000076,"humidity":42.700
+2026-06-10 16:07:58 | INNE | {"event":"sensor_data","timestamp":"2026-06-10 16:07:58","temperature":24.79999924,"humidity":42.700
+2026-06-10 16:08:03 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:09 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:14 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:19 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:24 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:29 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:34 | SENSOR | Temp: 24.79999924°C, Wilg: 42.70000076%
+2026-06-10 16:08:39 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:08:44 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:08:49 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:08:54 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:08:59 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:04 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:09 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:14 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:19 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:24 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:29 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:34 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%
+2026-06-10 16:09:39 | SENSOR | Temp: 24.79999924°C, Wilg: 42.59999847%

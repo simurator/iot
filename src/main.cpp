@@ -3,6 +3,7 @@
 #include <ArduinoJson.h>
 #include <WiFiClientSecure.h>
 #include <DHT.h>
+#include <SPIFFS.h>                     
 
 // ============================================
 // KONFIGURACJA WiFi
@@ -19,7 +20,7 @@ const char* mqtt_topic_motion = "dom/alarm/ruch";
 const char* mqtt_topic_sensors = "dom/alarm/sensors";
 
 // ============================================
-// KONFIGURACJA TLS - Certyfikaty
+// KONFIGURACJA TLS - Certyfikat CA
 // ============================================
 const char* ca_cert = R"EOF(
 -----BEGIN CERTIFICATE-----
@@ -72,12 +73,28 @@ WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // ============================================
+// FUNKCJE ZAPISU DO PLIKU
+// ============================================
+void appendToLog(String text) {
+  File file = SPIFFS.open("/log.txt", FILE_APPEND);
+  if (!file) {
+    Serial.println("❌ Błąd otwarcia pliku do zapisu");
+    return;
+  }
+  if (file.println(text)) {
+    Serial.println("✅ Zapisano w pliku: " + text);
+  } else {
+    Serial.println("❌ Błąd zapisu do pliku");
+  }
+  file.close();
+}
+
+// ============================================
 // FUNKCJA SZYFROWANIA (XOR)
 // ============================================
 String encryptMessage(String message) {
   String encrypted = "";
   byte key = 0x5A;
-  
   for (int i = 0; i < message.length(); i++) {
     encrypted += char(message[i] ^ key);
     key = key ^ message[i];
@@ -90,7 +107,6 @@ String encryptMessage(String message) {
 // ============================================
 void playAlarm() {
   Serial.println("🔊 ALARM - Syrena włączona!");
-  
   for (int i = 0; i < 4; i++) {
     for (int freq = 400; freq <= 1200; freq += 20) {
       tone(buzzerPin, freq, 30);
@@ -135,7 +151,6 @@ String getCurrentDateTime() {
 void readDHT11(float &temperature, float &humidity) {
   humidity = dht.readHumidity();
   temperature = dht.readTemperature();
-  
   if (isnan(humidity) || isnan(temperature)) {
     Serial.println("❌ Błąd odczytu DHT11!");
     humidity = -1;
@@ -146,9 +161,8 @@ void readDHT11(float &temperature, float &humidity) {
 }
 
 // ============================================
-// WYSYŁANIE DANYCH Z CZUJNIKÓW
+// WYSYŁANIE DANYCH Z CZUJNIKÓW (z zapisem do pliku)
 // ============================================
-
 void sendSensorData() {
   if (!client.connected()) return;
   
@@ -158,6 +172,10 @@ void sendSensorData() {
   String datetime = getCurrentDateTime();
   String sensorData = "TEMP:" + String(temperature) + "|HUM:" + String(humidity);
   String encrypted = encryptMessage(sensorData);
+  
+  // Zapis do pliku
+  String logLine = datetime + " | Sensor | Temp: " + String(temperature) + "°C, Hum: " + String(humidity) + "%";
+  appendToLog(logLine);
   
   StaticJsonDocument<512> doc;
   doc["event"] = "sensor_data";
@@ -180,7 +198,7 @@ void sendSensorData() {
 }
 
 // ============================================
-// WYSYŁANIE ALARMU O RUCHU
+// WYSYŁANIE ALARMU O RUCHU (z zapisem do pliku)
 // ============================================
 void sendMotionAlert() {
   if (!client.connected()) return;
@@ -188,6 +206,10 @@ void sendMotionAlert() {
   String datetime = getCurrentDateTime();
   String alertData = "MOTION|" + datetime + "|ALARM_ACTIVATED";
   String encrypted = encryptMessage(alertData);
+  
+  // Zapis do pliku
+  String logLine = datetime + " | ALARM | Wykryto ruch!";
+  appendToLog(logLine);
   
   StaticJsonDocument<512> doc;
   doc["event"] = "motion_detected";
@@ -209,7 +231,6 @@ void sendMotionAlert() {
 // ============================================
 boolean reconnectMQTT() {
   String clientId = "ESP32_Alarm_Client_" + String(random(0xffff), HEX);
-  
   if (client.connect(clientId.c_str())) {
     Serial.println("✅ Połączono z brokerem MQTT (TLS)!");
     return true;
@@ -225,7 +246,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
   for (int i = 0; i < length; i++) {
     message += (char)payload[i];
   }
-  
   Serial.println("========================================");
   Serial.print("📩 Otrzymano na temacie: ");
   Serial.println(topic);
@@ -239,7 +259,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
 // ============================================
 void checkMotion() {
   int motionState = digitalRead(motionSensorPin);
-  
   if (motionState == HIGH && !motionDetected) {
     motionDetected = true;
     Serial.println("🔴 RUCH WYKRYTY! 🔴");
@@ -259,7 +278,23 @@ void setup() {
   Serial.println("\n========================================");
   Serial.println("ESP32 - SYSTEM ALARMOWY z DHT11");
   Serial.println("🔐 Szyfrowanie: XOR Stream Cipher");
+  Serial.println("💾 Zapis danych do pliku /log.txt");
   Serial.println("========================================\n");
+  
+  // Inicjalizacja SPIFFS (system plików)
+  if (!SPIFFS.begin(true)) {
+    Serial.println("❌ Błąd montowania SPIFFS");
+  } else {
+    Serial.println("✅ SPIFFS zamontowany");
+    // Usuń stary plik jeśli przekroczy 50KB (przykładowa rotacja)
+    File f = SPIFFS.open("/log.txt", FILE_READ);
+    if (f && f.size() > 50000) {
+      f.close();
+      SPIFFS.remove("/log.txt");
+      Serial.println("🗑️ Stary plik logów usunięty (przekroczono 50KB)");
+    }
+    if (f) f.close();
+  }
   
   // Konfiguracja pinów
   pinMode(motionSensorPin, INPUT);
@@ -276,7 +311,6 @@ void setup() {
   // Łączenie z Wi-Fi
   Serial.print("📡 Łączenie z Wi-Fi");
   WiFi.begin(ssid, password);
-  
   int attempts = 0;
   while (WiFi.status() != WL_CONNECTED && attempts < 40) {
     delay(500);
@@ -317,7 +351,7 @@ void setup() {
   Serial.println("========================================\n");
   
   Serial.println("⚠️ UWAGA: Czujnik HC-SR501 potrzebuje 30-60s na stabilizację!");
-  Serial.println("🌡️ DHT11 wysyła dane co 5 sekund");
+  Serial.println("🌡️ DHT11 wysyła dane co 5 sekund (zapis do pliku)");
   Serial.println("🔊 Monitorowanie ruchu rozpoczęte...\n");
   
   delay(1000);
@@ -325,6 +359,8 @@ void setup() {
   // Pierwszy odczyt DHT11
   float temp, hum;
   readDHT11(temp, hum);
+  // Dodaj nagłówek pliku (przy starcie)
+  appendToLog("=== Start logowania ===");
 }
 
 // ============================================
